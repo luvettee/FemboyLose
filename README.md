@@ -17,8 +17,11 @@ Download all three binaries and place them in the same folder:
 | File | Purpose |
 |------|---------|
 | `neverlose.dll` | Main module, x86 |
-| `injector.exe` | DLL injector, x86, requires administrator permissions |
+| `injector.exe` | DLL injector, x86 |
 | `neverlose-server.exe` | Local server, x64 |
+
+Run the injector and target without elevation under the same Windows account.
+Older builds of `injector.exe` may still request administrator permissions.
 
 ## Verifying a release
 
@@ -46,7 +49,7 @@ You can find it in:
 
 The source commit should exist here:
 
-https://git.femboy.tw/root/FemboyLose
+https://gitlab.com/luvettee/femboylose
 
 ## About reproducibility
 
@@ -69,8 +72,8 @@ The official release artifacts should be treated as the binaries produced by the
 To build the project yourself, clone the source repository:
 
 ```powershell
-git clone https://git.femboy.tw/root/FemboyLose.git
-cd FemboyLose
+git clone https://gitlab.com/luvettee/femboylose.git
+cd femboylose
 ```
 
 Then follow the build instructions in the source repository README.
@@ -81,4 +84,4 @@ Local builds are useful for auditing, modifying, or running your own copy of the
 
 All source code lives here:
 
-https://git.femboy.tw/root/FemboyLose
+https://gitlab.com/luvettee/femboylose

@@ -9,6 +9,9 @@ on:
 permissions:
   contents: write
 
+env:
+  SOURCE_REPO_URL: https://gitlab.com/luvettee/femboylose
+
 jobs:
   build:
     runs-on: windows-2025-vs2026
@@ -20,7 +23,7 @@ jobs:
       - name: Clone source from GitLab
         shell: pwsh
         run: |
-          git clone https://gitlab.com/luvettee/FemboyLose.git source
+          git clone "${env:SOURCE_REPO_URL}.git" source
           echo "SOURCE_COMMIT=$(git -C source rev-parse HEAD)" >> $env:GITHUB_ENV
 
       - name: Setup MSBuild
@@ -120,14 +123,14 @@ jobs:
       - name: Detect prerelease tag
         shell: pwsh
         run: |
-          $tag = "${{ github.ref_name }}"
+          $tag = $env:GITHUB_REF_NAME
           $isPrerelease = $tag -match "-(test|nightly|alpha|beta|rc)\.?"
           "IS_PRERELEASE=$($isPrerelease.ToString().ToLower())" >> $env:GITHUB_ENV
 
       - name: Build release notes
         shell: pwsh
         run: |
-          $tag = "${{ github.ref_name }}"
+          $tag = $env:GITHUB_REF_NAME
           $notesPath = "release-notes\$tag.md"
           $bodyPath = "dist\RELEASE_BODY.md"
           $sourceCommit = $env:SOURCE_COMMIT
@@ -151,7 +154,7 @@ jobs:
           @"
           ---
 
-          Built from [$sourceCommit](https://gitlab.com/luvettee/FemboyLose/-/commit/$sourceCommit) on gitlab.com.
+          Built from [$sourceCommit](${env:SOURCE_REPO_URL}/-/commit/$sourceCommit) on GitLab.
           "@ | Out-File -Encoding utf8 -Append $bodyPath
 
       - name: Create GitHub Release
