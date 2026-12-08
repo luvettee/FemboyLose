@@ -39,11 +39,11 @@ If the hashes match, the files are identical to the release artifacts produced b
 
 ## Source commit
 
-Each release lists the exact source commit used for the build.
+Stable releases build from the matching tag in the GitLab source repository.
+Each release records the exact source commit used for the build.
 
 You can find it in:
 
-- the release notes
 - `SHA256SUMS.txt`
 - the linked GitHub Actions run
 
